@@ -107,7 +107,7 @@ function TeamMemberRow(props) {
 
  
   function handleRemoveUser() {
-    toast.error("Removed " + props.member.fullName + " from the team.");
+    toast.error("Remove user functionality is not implemented yet.");
   }
 
   // function handleResendInvite() {
