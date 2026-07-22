@@ -9,7 +9,10 @@ import { fetchSharedFilesWithInOrganisation } from '../api/SharedFileListApi';
 export default function SharedFilesList() {
      const navigate = useNavigate();
   
-     const isAdmin = useAuth();
+     const {isAdmin} = useAuth();
+
+     console.log("isAdmin sharefile list page = ", isAdmin);
+
 
      const [sharedFilesData, setSharedFileData] = useState([]);
 
@@ -44,6 +47,7 @@ export default function SharedFilesList() {
 
         if(isAdmin){
              
+          console.log("isAdmin sharefile list page dsda= ", isAdmin);
           const res = await fetchSharedFilesWithInOrganisation();
           setSharedFileData(res.data || []);
 

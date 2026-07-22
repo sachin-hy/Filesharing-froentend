@@ -46,12 +46,16 @@ export const AuthProvider = ({children}) =>{
 
       if(user.role === "TENANT_ADMIN" || user.role === "ADMIN") {
         setIsAdmin(true);
+      }else{
+        setIsAdmin(false);
       }
 
 
       console.log("access token = " , accessToken);
       console.log("user = " , user);
       console.log("tenant = " , tenant);
+      console.log("is Admin = " , isAdmin);
+      
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('user', JSON.stringify(user));
       localStorage.setItem('tenant', JSON.stringify(tenant));
@@ -118,7 +122,7 @@ export const AuthProvider = ({children}) =>{
     setTenant(null);
 
     toast.success("LogOut Successfull");
-    navigate('/login');
+    
   }
 
 

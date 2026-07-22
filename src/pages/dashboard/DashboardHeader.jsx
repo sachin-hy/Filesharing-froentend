@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown, User, Settings, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+
 
 
 export default function DashboardHeader({ user, tenant }) {
@@ -8,7 +10,7 @@ export default function DashboardHeader({ user, tenant }) {
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
-
+    const {logout} = useAuth();
     const navigate = useNavigate();
 
 
@@ -28,10 +30,8 @@ export default function DashboardHeader({ user, tenant }) {
 
       
       const handleLogout = () => {
-        
-        localStorage.clear();
-        
-        window.location.href = '/login';
+           logout();
+           navigate("/login");
        };
 
 
