@@ -1,8 +1,10 @@
  import axios from 'axios'; 
 import toast from 'react-hot-toast';
 
-const BASE_URL = "https://3.25.215.46:8081";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
+//"http://3.25.215.46:8081";
+//https://fileupload-backend-1-98ix.onrender.com
 
 const axiosInstance =  axios.create({
     baseURL : `${BASE_URL}`,
